@@ -56,24 +56,6 @@ variable "key_pair_west" {
   type        = string
 }
 
-# variable "create_key_pair" {
-#   description = "Key pair to be created"
-#   type        = bool
-#   default = false
-# }
-
-# variable "public_key_east" {
-#   description = "Public Key for East"
-#   type        = string
-#   default = ""
-# }
-
-# variable "public_key_west" {
-#   description = "Public Key for West"
-#   type        = string
-#   default = ""
-# }
-
 variable "panorama_name_east" {
   description = "Name for Panorama instance in east region"
   type        = string

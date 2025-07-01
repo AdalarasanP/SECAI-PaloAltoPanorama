@@ -9,6 +9,7 @@ module "panorama_sg_east" {
   vpc_id            = var.vpc_id_east
   ingress_rules     = var.security_group_ingress_east
   egress_rules = var.security_group_egress_east
+  
 }
 
 module "panorama_sg_west" {

@@ -17,7 +17,6 @@ provider "aws" {
         domain       = "Network"
     })
 
-
   }
   assume_role {
     role_arn = "arn:aws:iam::${local.network_shared_prod_account_id}:role/${local.aws_role_name}"
