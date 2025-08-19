@@ -1,7 +1,119 @@
-
 locals {
   network_shared_prod_account_id = "767398107153"
   aws_role_name                  = "mi-iaac"
   environment                    = "dev"
-  
+
+  # ID maps from data.tf
+  pl_map_east = {
+    powerbi                 = data.aws_ec2_managed_prefix_list.powerbi_east.id
+    sai_monitoring          = data.aws_ec2_managed_prefix_list.sai_monitoring_east.id
+    net_mri                 = data.aws_ec2_managed_prefix_list.net_mri_east.id
+    aws_ansible_servers     = data.aws_ec2_managed_prefix_list.aws_ansible_servers_east.id
+    service_now_mid_servers = data.aws_ec2_managed_prefix_list.service_now_mid_servers_east.id
+    network_admins          = data.aws_ec2_managed_prefix_list.network_admins_east.id
+    firemon_data_collectors = data.aws_ec2_managed_prefix_list.firemon_data_collectors_east.id
+    secret_server           = data.aws_ec2_managed_prefix_list.secret_server_east.id
+  }
+
+  pl_map_west = {
+    powerbi                 = data.aws_ec2_managed_prefix_list.powerbi_west.id
+    sai_monitoring          = data.aws_ec2_managed_prefix_list.sai_monitoring_west.id
+    net_mri                 = data.aws_ec2_managed_prefix_list.net_mri_west.id
+    aws_ansible_servers     = data.aws_ec2_managed_prefix_list.aws_ansible_servers_west.id
+    service_now_mid_servers = data.aws_ec2_managed_prefix_list.service_now_mid_servers_west.id
+    network_admins          = data.aws_ec2_managed_prefix_list.network_admins_west.id
+    firemon_data_collectors = data.aws_ec2_managed_prefix_list.firemon_data_collectors_west.id
+    secret_server           = data.aws_ec2_managed_prefix_list.secret_server_west.id
+  }
+
+  # Replacing prefix_list_names to prefix_list_ids
+  ingress_east_transformed = [
+    {
+      name = null
+      inbound_rules = [
+        for r in var.security_group_ingress_east : {
+          description     = try(r.description, null)
+          protocol        = r.protocol
+          from_port       = r.from_port
+          to_port         = r.to_port
+          cidr_blocks     = try(r.cidr_blocks, [])
+          security_groups = try(r.security_groups, [])
+          prefix_list_ids = [
+            for pl in try(r.prefix_list, []) :
+            coalesce(lookup(local.pl_map_east, pl, null), pl)
+          ]
+        }
+      ]
+    }
+  ]
+  ingress_west_transformed = [
+    {
+      name = null
+      inbound_rules = [
+        for r in var.security_group_ingress_west : {
+          description     = try(r.description, null)
+          protocol        = r.protocol
+          from_port       = r.from_port
+          to_port         = r.to_port
+          cidr_blocks     = try(r.cidr_blocks, [])
+          security_groups = try(r.security_groups, [])
+          prefix_list_ids = [
+            for pl in try(r.prefix_list, []) :
+            coalesce(lookup(local.pl_map_west, pl, null), pl)
+          ]
+        }
+      ]
+    }
+  ]
+
+  # Flattening all rules within groups
+  ingress_east_rules = flatten([for g in local.ingress_east_transformed : g.inbound_rules])
+  ingress_west_rules = flatten([for g in local.ingress_west_transformed : g.inbound_rules])
+
+  ingress_east_expanded = flatten([
+    for r in local.ingress_east_rules : (
+      length(r.cidr_blocks) > 0 ? [
+        for c in r.cidr_blocks : merge(r, { cidr_blocks = [c], prefix_list_ids = [], security_groups = [] })
+      ] :
+      length(r.prefix_list_ids) > 0 ? [
+        for p in r.prefix_list_ids : merge(r, { cidr_blocks = [], prefix_list_ids = [p], security_groups = [] })
+      ] :
+      length(r.security_groups) > 0 ? [
+        for s in r.security_groups : merge(r, { cidr_blocks = [], prefix_list_ids = [], security_groups = [s] })
+      ] :
+      [r]
+    )
+  ])
+
+  ingress_west_expanded = flatten([
+    for r in local.ingress_west_rules : (
+      length(r.cidr_blocks) > 0 ? [
+        for c in r.cidr_blocks : merge(r, { cidr_blocks = [c], prefix_list_ids = [], security_groups = [] })
+      ] :
+      length(r.prefix_list_ids) > 0 ? [
+        for p in r.prefix_list_ids : merge(r, { cidr_blocks = [], prefix_list_ids = [p], security_groups = [] })
+      ] :
+      length(r.security_groups) > 0 ? [
+        for s in r.security_groups : merge(r, { cidr_blocks = [], prefix_list_ids = [], security_groups = [s] })
+      ] :
+      [r]
+    )
+  ])
+
+  # Chunking strategy
+  max_rules_per_sg = 58
+
+  ingress_east_chunked = [
+    for idx, chunk in chunklist(local.ingress_east_expanded, local.max_rules_per_sg) : {
+      name          = format("chunk_%02d", idx)
+      inbound_rules = chunk
+    }
+  ]
+
+  ingress_west_chunked = [
+    for idx, chunk in chunklist(local.ingress_west_expanded, local.max_rules_per_sg) : {
+      name          = format("chunk_%02d", idx)
+      inbound_rules = chunk
+    }
+  ]
 }

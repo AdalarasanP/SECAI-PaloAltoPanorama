@@ -8,11 +8,11 @@ provider "aws" {
         dud          = "52529967360"
         department   = "NetDevOps-SRE"
         managedby    = "Terraform"
-        environment  = "prod"
+        environment  = "dev"
         location     = "aws-us-east-1" #var.aws_region_primary
         accenture_ru = "n"
         owner        = "Matthew Barczak"
-        createdby    = "vgaiy855"
+        createdby    = "vgaiy407"
         project      = "Panorama VM Deployment"
         domain       = "Network"
     })
@@ -34,11 +34,11 @@ provider "aws" {
         dud          = "52529967360"
         department   = "NetDevOps-SRE"
         managedby    = "Terraform"
-        environment  = "prod"
+        environment  = "dev"
         location     = "aws-us-west-2" #var.aws_region_primary
         accenture_ru = "n"
         owner        = "Matthew Barczak"
-        createdby    = "vgaiy855"
+        createdby    = "vgaiy407"
         project      = "Panorama VM Deployment"
         domain       = "Network"
         linage       = "MCNC"
