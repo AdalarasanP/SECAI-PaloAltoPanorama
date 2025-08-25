@@ -115,7 +115,7 @@ security_group_ingress_east = [
     security_groups = []
   },
   {
-    description     = "Allow Service-Now Mid Servers" #5 entries
+    description     = "Allow Service-Now Mid Servers" #2 entries
     from_port       = 22
     to_port         = 22
     protocol        = "tcp"
@@ -124,7 +124,7 @@ security_group_ingress_east = [
     security_groups = []
   },
   {
-    description     = "Allow Service-Now Mid Servers" #5 entries
+    description     = "Allow Service-Now Mid Servers" #2 entries
     from_port       = 161
     to_port         = 161
     protocol        = "udp"
@@ -142,7 +142,7 @@ security_group_ingress_east = [
     security_groups = []
   },
   {
-    description     = "Allow Panorama Admins to access Panorama" #15 entries
+    description     = "Allow Panorama Admins to access Panorama" #16 entries
     from_port       = 443
     to_port         = 443
     protocol        = "tcp"
