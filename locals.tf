@@ -46,8 +46,24 @@ locals {
           ])
         : (
             length(try(r.cidr_blocks, [])) > 0
-              ? [for cidr in r.cidr_blocks : merge(r, { cidr_blocks = [cidr], security_groups = [], prefix_list_ids = [] })]
-              : [merge(r, { cidr_blocks = [], security_groups = [], prefix_list_ids = [] })]
+              ? [for cidr in r.cidr_blocks : {
+                  description     = try(r.description, null)
+                  protocol        = r.protocol
+                  from_port       = r.from_port
+                  to_port         = r.to_port
+                  cidr_blocks     = [cidr]
+                  security_groups = []
+                  prefix_list_ids = []
+                }]
+              : [{
+                  description     = try(r.description, null)
+                  protocol        = r.protocol
+                  from_port       = r.from_port
+                  to_port         = r.to_port
+                  cidr_blocks     = []
+                  security_groups = []
+                  prefix_list_ids = []
+                }]
           )
     )
   ])
@@ -71,8 +87,24 @@ locals {
           ])
         : (
             length(try(r.cidr_blocks, [])) > 0
-              ? [for cidr in r.cidr_blocks : merge(r, { cidr_blocks = [cidr], security_groups = [], prefix_list_ids = [] })]
-              : [merge(r, { cidr_blocks = [], security_groups = [], prefix_list_ids = [] })]
+              ? [for cidr in r.cidr_blocks : {
+                  description     = try(r.description, null)
+                  protocol        = r.protocol
+                  from_port       = r.from_port
+                  to_port         = r.to_port
+                  cidr_blocks     = [cidr]
+                  security_groups = []
+                  prefix_list_ids = []
+                }]
+              : [{
+                  description     = try(r.description, null)
+                  protocol        = r.protocol
+                  from_port       = r.from_port
+                  to_port         = r.to_port
+                  cidr_blocks     = []
+                  security_groups = []
+                  prefix_list_ids = []
+                }]
           )
     )
   ])
