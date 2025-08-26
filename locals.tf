@@ -31,24 +31,24 @@ locals {
   ingress_east_expanded = flatten([
     for r in var.security_group_ingress_east : (
       length(try(r.prefix_list, [])) > 0
-      ? flatten([
-        for pl_name in r.prefix_list : [
-          for cidr in lookup(local.pl_cidrs_east, pl_name, []) : {
-            description     = try(r.description, null)
-            protocol        = r.protocol
-            from_port       = r.from_port
-            to_port         = r.to_port
-            cidr_blocks     = [cidr]
-            security_groups = []
-            prefix_list_ids = []
-          }
-        ]
-      ])
-      : (
-        length(try(r.cidr_blocks, [])) > 0
-        ? [for cidr in r.cidr_blocks : merge(r, { cidr_blocks = [cidr], security_groups = [], prefix_list_ids = [] })]
-        : [merge(r, { cidr_blocks = [], security_groups = [], prefix_list_ids = [] })]
-      )
+        ? flatten([
+            for pl_name in r.prefix_list : [
+              for cidr in lookup(local.pl_cidrs_east, pl_name, []) : {
+                description     = try(r.description, null)
+                protocol        = r.protocol
+                from_port       = r.from_port
+                to_port         = r.to_port
+                cidr_blocks     = [cidr]
+                security_groups = []
+                prefix_list_ids = []
+              }
+            ]
+          ])
+        : (
+            length(try(r.cidr_blocks, [])) > 0
+              ? [for cidr in r.cidr_blocks : merge(r, { cidr_blocks = [cidr], security_groups = [], prefix_list_ids = [] })]
+              : [merge(r, { cidr_blocks = [], security_groups = [], prefix_list_ids = [] })]
+          )
     )
   ])
 
@@ -56,24 +56,24 @@ locals {
   ingress_west_expanded = flatten([
     for r in var.security_group_ingress_west : (
       length(try(r.prefix_list, [])) > 0
-      ? flatten([
-        for pl_name in r.prefix_list : [
-          for cidr in lookup(local.pl_cidrs_west, pl_name, []) : {
-            description     = try(r.description, null)
-            protocol        = r.protocol
-            from_port       = r.from_port
-            to_port         = r.to_port
-            cidr_blocks     = [cidr]
-            security_groups = []
-            prefix_list_ids = []
-          }
-        ]
-      ])
-      : (
-        length(try(r.cidr_blocks, [])) > 0
-        ? [for cidr in r.cidr_blocks : merge(r, { cidr_blocks = [cidr], security_groups = [], prefix_list_ids = [] })]
-        : [merge(r, { cidr_blocks = [], security_groups = [], prefix_list_ids = [] })]
-      )
+        ? flatten([
+            for pl_name in r.prefix_list : [
+              for cidr in lookup(local.pl_cidrs_west, pl_name, []) : {
+                description     = try(r.description, null)
+                protocol        = r.protocol
+                from_port       = r.from_port
+                to_port         = r.to_port
+                cidr_blocks     = [cidr]
+                security_groups = []
+                prefix_list_ids = []
+              }
+            ]
+          ])
+        : (
+            length(try(r.cidr_blocks, [])) > 0
+              ? [for cidr in r.cidr_blocks : merge(r, { cidr_blocks = [cidr], security_groups = [], prefix_list_ids = [] })]
+              : [merge(r, { cidr_blocks = [], security_groups = [], prefix_list_ids = [] })]
+          )
     )
   ])
 
