@@ -141,8 +141,8 @@ variable "location_west" {
 variable "security_group_ingress_east" {
   description = "Security group ingress rules"
   type = list(object({
-  # name = optional(string)
-  # inbound_rules = optional(list(object({
+    # name = optional(string)
+    # inbound_rules = optional(list(object({
     protocol        = string
     from_port       = number
     to_port         = number
@@ -150,7 +150,7 @@ variable "security_group_ingress_east" {
     prefix_list     = optional(list(string), [])
     security_groups = optional(list(string), [])
     description     = optional(string)
-  # })), [])
+    # })), [])
   }))
 }
 
@@ -168,8 +168,8 @@ variable "security_group_ingress_east" {
 variable "security_group_ingress_west" {
   description = "Security group ingress rules"
   type = list(object({
-  # name = optional(string)
-  # inbound_rules = optional(list(object({
+    # name = optional(string)
+    # inbound_rules = optional(list(object({
     protocol        = string
     from_port       = number
     to_port         = number
@@ -177,7 +177,7 @@ variable "security_group_ingress_west" {
     prefix_list     = optional(list(string), [])
     security_groups = optional(list(string), [])
     description     = optional(string)
-  # })), [])
+    # })), [])
   }))
 }
 
