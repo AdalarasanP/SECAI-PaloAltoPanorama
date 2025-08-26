@@ -3,6 +3,7 @@ locals {
   aws_role_name                  = "mi-iaac"
   environment                    = "dev"
 
+
   # Prefix_list name per region --> list of CIDR from datatf entries
   pl_cidrs_east = {
     "POWERBI"                 = [for e in data.aws_ec2_managed_prefix_list.powerbi_east.entries : e.cidr]
@@ -222,4 +223,45 @@ locals {
       inbound_rules = chunk
     }
   ]
+
+   # PL MAX Capacity
+  pl_max_east = {
+  "POWERBI"                 = data.aws_ec2_managed_prefix_list.powerbi_east.max_entries
+  "sai_monitoring"          = data.aws_ec2_managed_prefix_list.sai_monitoring_east.max_entries
+  "NetMRI"                  = data.aws_ec2_managed_prefix_list.net_mri_east.max_entries
+  "AWS Ansible Servers"     = data.aws_ec2_managed_prefix_list.aws_ansible_servers_east.max_entries
+  "Service-Now MID Servers" = data.aws_ec2_managed_prefix_list.service_now_mid_servers_east.max_entries
+  "Network admins"          = data.aws_ec2_managed_prefix_list.network_admins_east.max_entries
+  "FireMon Data Collectors" = data.aws_ec2_managed_prefix_list.firemon_data_collectors_east.max_entries
+  "Secret Server"           = data.aws_ec2_managed_prefix_list.secret_server_east.max_entries
+  }
+
+  pl_max_west = {
+  "POWERBI"                 = data.aws_ec2_managed_prefix_list.powerbi_west.max_entries
+  "sai_monitoring"          = data.aws_ec2_managed_prefix_list.sai_monitoring_west.max_entries
+  "NetMRI"                  = data.aws_ec2_managed_prefix_list.net_mri_west.max_entries
+  "AWS Ansible Servers"     = data.aws_ec2_managed_prefix_list.aws_ansible_servers_west.max_entries
+  "Service-Now MID Servers" = data.aws_ec2_managed_prefix_list.service_now_mid_servers_west.max_entries
+  "Network admins"          = data.aws_ec2_managed_prefix_list.network_admins_west.max_entries
+  "FireMon Data Collectors" = data.aws_ec2_managed_prefix_list.firemon_data_collectors_west.max_entries
+  "Secret Server"           = data.aws_ec2_managed_prefix_list.secret_server_west.max_entries
+  }
+
+  east_estimated_rule_count_max = sum([
+    for r in var.security_group_ingress_east :
+    length(try(r.prefix_list, [])) > 0 ?
+      sum([ for pl in r.prefix_list : lookup(local.pl_max_east, pl, 0) ]) :
+      max(lenght(try(r.cidr_blocks, [])), 1)
+  ])
+
+  west_estimated_rule_count_max = sum([
+    for r in var.security_group_ingress_west :
+    length(try(r.prefix_list, [])) > 0 ?
+      sum([ for pl in r.prefix_list : lookup(local.pl_max_west, pl, 0) ]) :
+      max(lenght(try(r.cidr_blocks, [])), 1)
+  ])
+
+  # To find estimated SGs if PL is full
+  east_estimated_sg_count_if_pl_full = ceil(local.east_estimated_rule_count_max / local.max_rules_per_sg)
+  west_estimated_sg_count_if_pl_full = ceil(local.west_estimated_rule_count_max / local.max_rules_per_sg)
 }
