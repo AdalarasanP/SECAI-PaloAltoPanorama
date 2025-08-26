@@ -251,14 +251,14 @@ locals {
     for r in var.security_group_ingress_east :
     length(try(r.prefix_list, [])) > 0 ?
       sum([ for pl in r.prefix_list : lookup(local.pl_max_east, pl, 0) ]) :
-      max(lenght(try(r.cidr_blocks, [])), 1)
+      max(length(try(r.cidr_blocks, [])), 1)
   ])
 
   west_estimated_rule_count_max = sum([
     for r in var.security_group_ingress_west :
     length(try(r.prefix_list, [])) > 0 ?
       sum([ for pl in r.prefix_list : lookup(local.pl_max_west, pl, 0) ]) :
-      max(lenght(try(r.cidr_blocks, [])), 1)
+      max(length(try(r.cidr_blocks, [])), 1)
   ])
 
   # To find estimated SGs if PL is full
