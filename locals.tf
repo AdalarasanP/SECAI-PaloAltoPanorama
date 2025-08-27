@@ -273,9 +273,9 @@ locals {
   # east_estimated_sg_count_if_pl_full = ceil(local.east_estimated_rule_count_if_pl_full / local.max_rules_per_sg)
   # west_estimated_sg_count_if_pl_full = ceil(local.west_estimated_rule_count_if_pl_full / local.max_rules_per_sg)
 
-  ingress_east_for_chunking = var.expand_prefix_lists_to_cidrs ? local.ingress_east_expanded : var.security_group_ingress_east
+  ingress_east_for_chunking = local.ingress_east_expanded
 
-  ingress_west_for_chunking = var.expand_prefix_lists_to_cidrs ? local.ingress_west_expanded : var.security_group_ingress_west
+  ingress_west_for_chunking = local.ingress_west_expanded
 
   ingress_east_chunked = [
     for idx, chunk in chunklist(local.ingress_east_for_chunking, local.max_rules_per_sg) : {
