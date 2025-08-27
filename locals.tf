@@ -3,7 +3,6 @@ locals {
   aws_role_name                  = "mi-iaac"
   environment                    = "dev"
 
-
   # # Prefix_list name per region --> list of CIDR from datatf entries
   # pl_cidrs_east = {
   #   "POWERBI"                 = [for e in data.aws_ec2_managed_prefix_list.powerbi_east.entries : e.cidr]
