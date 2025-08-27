@@ -30,6 +30,8 @@ root_volume_size = 224
 location_east = "aws-east-1"
 location_west = "aws-west-2"
 
+expand_prefix_lists_to_cidrs = true
+
 environment  = "dev"
 nonGamiEc2   = "allow"
 createdby    = "vgaiy407"

@@ -88,6 +88,12 @@ variable "root_volume_size" {
   default     = 600
 }
 
+variable "expand_prefix_lists_to_cidrs" {
+  description = "if True then expands pl to individual CIDR rules which may create multiple SGs"
+  type        = bool
+  default     = false
+}
+
 # variable "root_volume_encrypted" {
 #   description = "Whether to encrypt the root volume"
 #   type        = bool
