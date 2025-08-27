@@ -28,25 +28,14 @@ locals {
 
   # Expansion based in individual CIDR based rules
   # EAST
-  ingress_east_expanded = var.expand_prefix_lists_to_cidrs ? flatten([
-    for r in var.security_group_ingress_east : (
-      length(try(r.prefix_list, [])) > 0
-        ? flatten([
-            for pl_name in r.prefix_list : [
-              for cidr in lookup(local.pl_cidrs_east, pl_name, []) : {
-                description     = try(r.description, null)
-                protocol        = r.protocol
-                from_port       = r.from_port
-                to_port         = r.to_port
-                cidr_blocks     = [cidr]
-                security_groups = []
-                prefix_list_ids = []
-              }
-            ]
-          ])
-        : (
-            length(try(r.cidr_blocks, [])) > 0
-              ? [for cidr in r.cidr_blocks : {
+  ingress_east_expanded = (
+    var.expand_prefix_lists_to_cidrs 
+    ? tolist(flatten([
+        for r in var.security_group_ingress_east : (
+          length(try(r.prefix_list, [])) > 0
+          ? flatten([
+              for pl_name in r.prefix_list : [
+                for cidr in lookup(local.pl_cidrs_east, pl_name, []) : {
                   description     = try(r.description, null)
                   protocol        = r.protocol
                   from_port       = r.from_port
@@ -54,40 +43,50 @@ locals {
                   cidr_blocks     = [cidr]
                   security_groups = []
                   prefix_list_ids = []
-                }]
-              : [{
-                  description     = try(r.description, null)
-                  protocol        = r.protocol
-                  from_port       = r.from_port
-                  to_port         = r.to_port
-                  cidr_blocks     = []
-                  security_groups = []
-                  prefix_list_ids = []
-                }]
-          )
-    )
-  ]) : var.security_group_ingress_east
+                }
+              ]
+            ])
+          : length(try(r.cidr_blocks, [])) > 0
+          ? [for cidr in r.cidr_blocks : {
+              description     = try(r.description, null)
+              protocol        = r.protocol
+              from_port       = r.from_port
+              to_port         = r.to_port
+              cidr_blocks     = [cidr]
+              security_groups = []
+              prefix_list_ids = []
+            }]
+          : [{
+            description     = try(r.description, null)
+            protocol        = r.protocol
+            from_port       = r.from_port
+            to_port         = r.to_port
+            cidr_blocks     = []
+            security_groups = try(r.security_groups, [])
+            prefix_list_ids = try(r.prefix_list_ids, [])
+            }]
+        )
+      ])) 
+    : [for r in var.security_group_ingress_east : {
+        description     = try(r.description, null)
+        protocol        = r.protocol
+        from_port       = r.from_port
+        to_port         = r.to_port
+        cidr_blocks     = try(r.cidr_blocks, [])
+        security_groups = try(r.security_groups, [])
+        prefix_list_ids = try(r.prefix_list_ids, [])
+      }]
+  )
 
   # WEST
-  ingress_west_expanded = var.expand_prefix_lists_to_cidrs ? flatten([
-    for r in var.security_group_ingress_west : (
-      length(try(r.prefix_list, [])) > 0
-        ? flatten([
-            for pl_name in r.prefix_list : [
-              for cidr in lookup(local.pl_cidrs_west, pl_name, []) : {
-                description     = try(r.description, null)
-                protocol        = r.protocol
-                from_port       = r.from_port
-                to_port         = r.to_port
-                cidr_blocks     = [cidr]
-                security_groups = []
-                prefix_list_ids = []
-              }
-            ]
-          ])
-        : (
-            length(try(r.cidr_blocks, [])) > 0
-              ? [for cidr in r.cidr_blocks : {
+  ingress_west_expanded = (
+    var.expand_prefix_lists_to_cidrs 
+    ? tolist(flatten([
+        for r in var.security_group_ingress_west : (
+          length(try(r.prefix_list, [])) > 0
+          ? flatten([
+              for pl_name in r.prefix_list : [
+                for cidr in lookup(local.pl_cidrs_west, pl_name, []) : {
                   description     = try(r.description, null)
                   protocol        = r.protocol
                   from_port       = r.from_port
@@ -95,19 +94,40 @@ locals {
                   cidr_blocks     = [cidr]
                   security_groups = []
                   prefix_list_ids = []
-                }]
-              : [{
-                  description     = try(r.description, null)
-                  protocol        = r.protocol
-                  from_port       = r.from_port
-                  to_port         = r.to_port
-                  cidr_blocks     = []
-                  security_groups = []
-                  prefix_list_ids = []
-                }]
-          )
-    )
-  ]) : var.security_group_ingress_west
+                }
+              ]
+            ])
+          : length(try(r.cidr_blocks, [])) > 0
+          ? [for cidr in r.cidr_blocks : {
+              description     = try(r.description, null)
+              protocol        = r.protocol
+              from_port       = r.from_port
+              to_port         = r.to_port
+              cidr_blocks     = [cidr]
+              security_groups = []
+              prefix_list_ids = []
+            }]
+          : [{
+            description     = try(r.description, null)
+            protocol        = r.protocol
+            from_port       = r.from_port
+            to_port         = r.to_port
+            cidr_blocks     = []
+            security_groups = try(r.security_groups, [])
+            prefix_list_ids = try(r.prefix_list_ids, [])
+            }]
+        )
+      ])) 
+    : [for r in var.security_group_ingress_west : {
+        description     = try(r.description, null)
+        protocol        = r.protocol
+        from_port       = r.from_port
+        to_port         = r.to_port
+        cidr_blocks     = try(r.cidr_blocks, [])
+        security_groups = try(r.security_groups, [])
+        prefix_list_ids = try(r.prefix_list_ids, [])
+      }]
+  )
 
   # # # ID maps from data.tf
   # # pl_map_east = {
