@@ -1,8 +1,8 @@
 aws_region_east = "us-east-1"
 aws_region_west = "us-west-2"
 
-vpc_id_east = "vpc-0f1fd456051b4d4b4"
-vpc_id_west = "vpc-070e800d383cfcb46"
+vpc_id_east = "vpc-0c285b873c05ac396"
+vpc_id_west = "vpc-0da179be62149e7a1"
 
 subnet_id_east = "subnet-00f745b51dc824811"
 subnet_id_west = "subnet-02711f15142da93cd"
@@ -21,12 +21,8 @@ panorama_name_west = "AWSUW2-VM-DEVPAN02"
 ip_address_east = "10.215.190.33"
 ip_address_west = "10.215.160.34"
 
-root_volume_type = "gp2"
 root_volume_size = 224
-# root_volume_encrypted       = true
-# root_volume_kms_key_id_east = "arn:aws:kms:us-east-1:767398107153:key/41600618-616c-41e7-b12d-b9f8d997ab24"
-# root_volume_kms_key_id_west = "arn:aws:kms:us-west-2:767398107153:key/644956fe-80b1-48e3-b0a0-88f7ed464600"
-# root_volume_device_name     = "/dev/xvda"
+
 location_east = "aws-east-1"
 location_west = "aws-west-2"
 
@@ -45,7 +41,7 @@ cloudservice = "no_tier0_ec2"
 
 security_group_ingress_east = [
   {
-    description     = "Allow MINDSECURE (GRAFFANA) servers to access Panorama" #2 entries
+    description     = "Allow MINDSECURE (GRAFFANA) servers to access Panorama" #1
     from_port       = 443
     to_port         = 443
     protocol        = "tcp"
@@ -54,7 +50,7 @@ security_group_ingress_east = [
     security_groups = []
   },
   {
-    description     = "Allow all traffic between Panorama VM at East and West region for HA" #1 entry
+    description     = "Allow all traffic between Panorama VM at East and West region for HA" #1
     from_port       = 0
     to_port         = 0
     protocol        = "-1"
@@ -63,7 +59,7 @@ security_group_ingress_east = [
     security_groups = []
   },
   {
-    description     = "Allow SAI to monitor Panorama" #5 entries
+    description     = "Allow SAI to monitor Panorama"  #?
     from_port       = 8
     to_port         = 0
     protocol        = "icmp"
@@ -72,7 +68,7 @@ security_group_ingress_east = [
     security_groups = []
   },
   {
-    description     = "Allow SAI to monitor Panorama" #5 entries
+    description     = "Allow SAI to monitor Panorama" #?
     from_port       = 161
     to_port         = 161
     protocol        = "tcp"
@@ -81,7 +77,7 @@ security_group_ingress_east = [
     security_groups = []
   },
   {
-    description     = "Allow SAI to monitor Panorama" #5 entries
+    description     = "Allow SAI to monitor Panorama" #?
     from_port       = 161
     to_port         = 161
     protocol        = "udp"
@@ -90,7 +86,7 @@ security_group_ingress_east = [
     security_groups = []
   },
   {
-    description     = "Allow Strata Logging Services" #1 entry
+    description     = "Allow Strata Logging Services" #1
     from_port       = 444
     to_port         = 444
     protocol        = "tcp"
@@ -99,7 +95,7 @@ security_group_ingress_east = [
     security_groups = []
   },
   {
-    description     = "Allow NetMRI to access Panorama" #10 entries
+    description     = "Allow NetMRI to access Panorama" #1
     from_port       = 161
     to_port         = 161
     protocol        = "udp"
@@ -108,7 +104,7 @@ security_group_ingress_east = [
     security_groups = []
   },
   {
-    description     = "Allow Ansible to access Panorama" #6 entries
+    description     = "Allow Ansible to access Panorama" #1
     from_port       = 443
     to_port         = 443
     protocol        = "tcp"
@@ -117,7 +113,7 @@ security_group_ingress_east = [
     security_groups = []
   },
   {
-    description     = "Allow Service-Now Mid Servers" #2 entries
+    description     = "Allow Service-Now Mid Servers" #1
     from_port       = 22
     to_port         = 22
     protocol        = "tcp"
@@ -126,7 +122,7 @@ security_group_ingress_east = [
     security_groups = []
   },
   {
-    description     = "Allow Service-Now Mid Servers" #2 entries
+    description     = "Allow Service-Now Mid Servers" #1
     from_port       = 161
     to_port         = 161
     protocol        = "udp"
@@ -135,7 +131,7 @@ security_group_ingress_east = [
     security_groups = []
   },
   {
-    description     = "Allow Panorama Admins to access Panorama" #15 entries
+    description     = "Allow Panorama Admins to access Panorama" #1
     from_port       = 22
     to_port         = 22
     protocol        = "tcp"
@@ -144,7 +140,7 @@ security_group_ingress_east = [
     security_groups = []
   },
   {
-    description     = "Allow Panorama Admins to access Panorama" #16 entries
+    description     = "Allow Panorama Admins to access Panorama" #1
     from_port       = 443
     to_port         = 443
     protocol        = "tcp"
@@ -153,7 +149,7 @@ security_group_ingress_east = [
     security_groups = []
   },
   {
-    description     = "Allow FireMon Data Collectors to access Panorama" #6 entries
+    description     = "Allow FireMon Data Collectors to access Panorama" #1 only 2 in this, remaining 2 in 2
     from_port       = 443
     to_port         = 443
     protocol        = "tcp"
@@ -162,7 +158,7 @@ security_group_ingress_east = [
     security_groups = []
   },
   {
-    description     = "Allow FireMon Data Collectors to access Panorama" #6 entries
+    description     = "Allow FireMon Data Collectors to access Panorama" #2
     from_port       = 22
     to_port         = 22
     protocol        = "tcp"
@@ -171,7 +167,7 @@ security_group_ingress_east = [
     security_groups = []
   },
   {
-    description     = "Allow Secret Server to rotate breakglass" #4 entries
+    description     = "Allow Secret Server to rotate breakglass" #2
     from_port       = 22
     to_port         = 22
     protocol        = "tcp"
@@ -193,7 +189,7 @@ security_group_egress_east = [
 
 security_group_ingress_west = [
   {
-    description     = "Allow MINDSECURE (GRAFFANA) servers to access Panorama" #2 entries
+    description     = "Allow MINDSECURE (GRAFFANA) servers to access Panorama"
     from_port       = 443
     to_port         = 443
     protocol        = "tcp"
@@ -202,7 +198,7 @@ security_group_ingress_west = [
     security_groups = []
   },
   {
-    description     = "Allow all traffic between Panorama VM at East and West region for HA" #1 entry
+    description     = "Allow all traffic between Panorama VM at East and West region for HA" 
     from_port       = 0
     to_port         = 0
     protocol        = "-1"
@@ -211,7 +207,7 @@ security_group_ingress_west = [
     security_groups = []
   },
   {
-    description     = "Allow SAI to monitor Panorama" #5 entries
+    description     = "Allow SAI to monitor Panorama"
     from_port       = 8
     to_port         = 0
     protocol        = "icmp"
@@ -220,7 +216,7 @@ security_group_ingress_west = [
     security_groups = []
   },
   {
-    description     = "Allow SAI to monitor Panorama" #5 entries
+    description     = "Allow SAI to monitor Panorama"
     from_port       = 161
     to_port         = 161
     protocol        = "tcp"
@@ -229,7 +225,7 @@ security_group_ingress_west = [
     security_groups = []
   },
   {
-    description     = "Allow SAI to monitor Panorama" #5 entries
+    description     = "Allow SAI to monitor Panorama"
     from_port       = 161
     to_port         = 161
     protocol        = "udp"
@@ -238,7 +234,7 @@ security_group_ingress_west = [
     security_groups = []
   },
   {
-    description     = "Allow Strata Logging Services" #1 entry
+    description     = "Allow Strata Logging Services"
     from_port       = 444
     to_port         = 444
     protocol        = "tcp"
@@ -247,7 +243,7 @@ security_group_ingress_west = [
     security_groups = []
   },
   {
-    description     = "Allow NetMRI to access Panorama" #10 entries
+    description     = "Allow NetMRI to access Panorama"
     from_port       = 161
     to_port         = 161
     protocol        = "udp"
@@ -256,7 +252,7 @@ security_group_ingress_west = [
     security_groups = []
   },
   {
-    description     = "Allow Ansible to access Panorama" #6 entries
+    description     = "Allow Ansible to access Panorama"
     from_port       = 443
     to_port         = 443
     protocol        = "tcp"
@@ -265,7 +261,7 @@ security_group_ingress_west = [
     security_groups = []
   },
   {
-    description     = "Allow Service-Now Mid Servers" #5 entries
+    description     = "Allow Service-Now Mid Servers"
     from_port       = 22
     to_port         = 22
     protocol        = "tcp"
@@ -274,7 +270,7 @@ security_group_ingress_west = [
     security_groups = []
   },
   {
-    description     = "Allow Service-Now Mid Servers" #5 entries
+    description     = "Allow Service-Now Mid Servers"
     from_port       = 161
     to_port         = 161
     protocol        = "udp"
@@ -283,7 +279,7 @@ security_group_ingress_west = [
     security_groups = []
   },
   {
-    description     = "Allow Panorama Admins to access Panorama" #15 entries
+    description     = "Allow Panorama Admins to access Panorama"
     from_port       = 22
     to_port         = 22
     protocol        = "tcp"
@@ -292,7 +288,7 @@ security_group_ingress_west = [
     security_groups = []
   },
   {
-    description     = "Allow Panorama Admins to access Panorama" #15 entries
+    description     = "Allow Panorama Admins to access Panorama"
     from_port       = 443
     to_port         = 443
     protocol        = "tcp"
@@ -301,7 +297,7 @@ security_group_ingress_west = [
     security_groups = []
   },
   {
-    description     = "Allow FireMon Data Collectors to access Panorama" #6 entries
+    description     = "Allow FireMon Data Collectors to access Panorama"
     from_port       = 443
     to_port         = 443
     protocol        = "tcp"
@@ -310,7 +306,7 @@ security_group_ingress_west = [
     security_groups = []
   },
   {
-    description     = "Allow FireMon Data Collectors to access Panorama" #6 entries
+    description     = "Allow FireMon Data Collectors to access Panorama"
     from_port       = 22
     to_port         = 22
     protocol        = "tcp"
@@ -319,7 +315,7 @@ security_group_ingress_west = [
     security_groups = []
   },
   {
-    description     = "Allow Secret Server to rotate breakglass" #4 entries
+    description     = "Allow Secret Server to rotate breakglass"
     from_port       = 22
     to_port         = 22
     protocol        = "tcp"

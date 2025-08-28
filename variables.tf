@@ -94,28 +94,6 @@ variable "expand_prefix_lists_to_cidrs" {
   default     = false
 }
 
-# variable "root_volume_encrypted" {
-#   description = "Whether to encrypt the root volume"
-#   type        = bool
-#   default     = true
-# }
-
-# variable "root_volume_kms_key_id_east" {
-#   description = "KMS key ID for the root block device encryption in east region"
-#   type        = string
-# }
-
-# variable "root_volume_kms_key_id_west" {
-#   description = "KMS key ID for the root block device encryption in west region"
-#   type        = string
-# }
-
-# variable "root_volume_device_name" {
-#   description = "Device name for the root block device"
-#   type        = string
-#   default     = "/dev/xvda"
-# }
-
 variable "location_east" {
   description = "Location label for East region"
   type        = string
@@ -126,29 +104,9 @@ variable "location_west" {
   type        = string
 }
 
-# variable "sg_egress_port" {
-#   description = "Egress port range 0 = all "
-#   type        = number
-#   default = 0
-# }
-
-# variable "sg_egress_protocol" {
-#   description = "Egress protocol -1 = all "
-#   type        = string
-#   default = "-1"
-# }
-
-# variable "sg_egress_cidr_blocks" {
-#   description = "Egress allowed CIDR blocks "
-#   type        = list(string)
-#   default = ["0.0.0.0/0"]
-# }
-
 variable "security_group_ingress_east" {
   description = "Security group ingress rules"
   type = list(object({
-    # name = optional(string)
-    # inbound_rules = optional(list(object({
     protocol        = string
     from_port       = number
     to_port         = number
@@ -156,26 +114,12 @@ variable "security_group_ingress_east" {
     prefix_list     = optional(list(string), [])
     security_groups = optional(list(string), [])
     description     = optional(string)
-    # })), [])
   }))
 }
-
-# variable "security_group_egress_east" {
-#   description = "Security group egress rules"
-#   type = list(object({
-#     description = string
-#     from_port   = number
-#     to_port     = number
-#     protocol    = string
-#     cidr_blocks = list(string)
-#   }))
-# }
 
 variable "security_group_ingress_west" {
   description = "Security group ingress rules"
   type = list(object({
-    # name = optional(string)
-    # inbound_rules = optional(list(object({
     protocol        = string
     from_port       = number
     to_port         = number
@@ -183,20 +127,8 @@ variable "security_group_ingress_west" {
     prefix_list     = optional(list(string), [])
     security_groups = optional(list(string), [])
     description     = optional(string)
-    # })), [])
   }))
 }
-
-# variable "security_group_egress_west" {
-#   description = "Security group egress rules"
-#   type = list(object({
-#     description = string
-#     from_port   = number
-#     to_port     = number
-#     protocol    = string
-#     cidr_blocks = list(string)
-#   }))
-# }
 
 variable "environment" {
   type        = string
