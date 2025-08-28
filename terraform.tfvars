@@ -49,7 +49,7 @@ security_group_ingress_east = [
     from_port       = 443
     to_port         = 443
     protocol        = "tcp"
-    prefix_list     = ["powerbi"]
+    prefix_list     = ["POWERBI"]
     cidr_blocks     = []
     security_groups = []
   },
@@ -67,7 +67,7 @@ security_group_ingress_east = [
     from_port       = 8
     to_port         = 0
     protocol        = "icmp"
-    prefix_list     = ["sai_monitoring"]
+    prefix_list     = ["SAI-Monitoring"]
     cidr_blocks     = []
     security_groups = []
   },
@@ -76,7 +76,7 @@ security_group_ingress_east = [
     from_port       = 161
     to_port         = 161
     protocol        = "tcp"
-    prefix_list     = ["sai_monitoring"]
+    prefix_list     = ["SAI-Monitoring"]
     cidr_blocks     = []
     security_groups = []
   },
@@ -85,7 +85,7 @@ security_group_ingress_east = [
     from_port       = 161
     to_port         = 161
     protocol        = "udp"
-    prefix_list     = ["sai_monitoring"]
+    prefix_list     = ["SAI-Monitoring"]
     cidr_blocks     = []
     security_groups = []
   },
@@ -103,7 +103,7 @@ security_group_ingress_east = [
     from_port       = 161
     to_port         = 161
     protocol        = "udp"
-    prefix_list     = ["net_mri"]
+    prefix_list     = ["NetMRI"]
     cidr_blocks     = []
     security_groups = []
   },
@@ -112,7 +112,7 @@ security_group_ingress_east = [
     from_port       = 443
     to_port         = 443
     protocol        = "tcp"
-    prefix_list     = ["aws_ansible_servers"]
+    prefix_list     = ["AWS Ansible Servers"]
     cidr_blocks     = []
     security_groups = []
   },
@@ -121,7 +121,7 @@ security_group_ingress_east = [
     from_port       = 22
     to_port         = 22
     protocol        = "tcp"
-    prefix_list     = ["service_now_mid_servers"]
+    prefix_list     = ["Service-Now MID Servers"]
     cidr_blocks     = []
     security_groups = []
   },
@@ -130,7 +130,7 @@ security_group_ingress_east = [
     from_port       = 161
     to_port         = 161
     protocol        = "udp"
-    prefix_list     = ["service_now_mid_servers"]
+    prefix_list     = ["Service-Now MID Servers"]
     cidr_blocks     = []
     security_groups = []
   },
@@ -139,7 +139,7 @@ security_group_ingress_east = [
     from_port       = 22
     to_port         = 22
     protocol        = "tcp"
-    prefix_list     = ["network_admins"]
+    prefix_list     = ["Network admins"]
     cidr_blocks     = []
     security_groups = []
   },
@@ -148,7 +148,7 @@ security_group_ingress_east = [
     from_port       = 443
     to_port         = 443
     protocol        = "tcp"
-    prefix_list     = ["network_admins"]
+    prefix_list     = ["Network admins"]
     cidr_blocks     = []
     security_groups = []
   },
@@ -157,7 +157,7 @@ security_group_ingress_east = [
     from_port       = 443
     to_port         = 443
     protocol        = "tcp"
-    prefix_list     = ["firemon_data_collectors"]
+    prefix_list     = ["FireMon Data Collectors"]
     cidr_blocks     = []
     security_groups = []
   },
@@ -166,7 +166,7 @@ security_group_ingress_east = [
     from_port       = 22
     to_port         = 22
     protocol        = "tcp"
-    prefix_list     = ["firemon_data_collectors"]
+    prefix_list     = ["FireMon Data Collectors"]
     cidr_blocks     = []
     security_groups = []
   },
@@ -175,7 +175,7 @@ security_group_ingress_east = [
     from_port       = 22
     to_port         = 22
     protocol        = "tcp"
-    prefix_list     = ["secret_server"]
+    prefix_list     = ["Secret Server"]
     cidr_blocks     = []
     security_groups = []
   }
@@ -197,7 +197,7 @@ security_group_ingress_west = [
     from_port       = 443
     to_port         = 443
     protocol        = "tcp"
-    prefix_list     = ["powerbi"]
+    prefix_list     = ["POWERBI"]
     cidr_blocks     = []
     security_groups = []
   },
@@ -215,7 +215,7 @@ security_group_ingress_west = [
     from_port       = 8
     to_port         = 0
     protocol        = "icmp"
-    prefix_list     = ["sai_monitoring"]
+    prefix_list     = ["SAI-Monitoring"]
     cidr_blocks     = []
     security_groups = []
   },
@@ -224,7 +224,7 @@ security_group_ingress_west = [
     from_port       = 161
     to_port         = 161
     protocol        = "tcp"
-    prefix_list     = ["sai_monitoring"]
+    prefix_list     = ["SAI-Monitoring"]
     cidr_blocks     = []
     security_groups = []
   },
@@ -233,7 +233,7 @@ security_group_ingress_west = [
     from_port       = 161
     to_port         = 161
     protocol        = "udp"
-    prefix_list     = ["sai_monitoring"]
+    prefix_list     = ["SAI-Monitoring"]
     cidr_blocks     = []
     security_groups = []
   },
@@ -251,7 +251,7 @@ security_group_ingress_west = [
     from_port       = 161
     to_port         = 161
     protocol        = "udp"
-    prefix_list     = ["net_mri"]
+    prefix_list     = ["NetMRI"]
     cidr_blocks     = []
     security_groups = []
   },
@@ -260,7 +260,7 @@ security_group_ingress_west = [
     from_port       = 443
     to_port         = 443
     protocol        = "tcp"
-    prefix_list     = ["aws_ansible_servers"]
+    prefix_list     = ["AWS Ansible Servers"]
     cidr_blocks     = []
     security_groups = []
   },
@@ -269,7 +269,7 @@ security_group_ingress_west = [
     from_port       = 22
     to_port         = 22
     protocol        = "tcp"
-    prefix_list     = ["service_now_mid_servers"]
+    prefix_list     = ["Service-Now MID Servers"]
     cidr_blocks     = []
     security_groups = []
   },
@@ -278,7 +278,7 @@ security_group_ingress_west = [
     from_port       = 161
     to_port         = 161
     protocol        = "udp"
-    prefix_list     = ["service_now_mid_servers"]
+    prefix_list     = ["Service-Now MID Servers"]
     cidr_blocks     = []
     security_groups = []
   },
@@ -287,7 +287,7 @@ security_group_ingress_west = [
     from_port       = 22
     to_port         = 22
     protocol        = "tcp"
-    prefix_list     = ["network_admins"]
+    prefix_list     = ["Network admins"]
     cidr_blocks     = []
     security_groups = []
   },
@@ -296,7 +296,7 @@ security_group_ingress_west = [
     from_port       = 443
     to_port         = 443
     protocol        = "tcp"
-    prefix_list     = ["network_admins"]
+    prefix_list     = ["Network admins"]
     cidr_blocks     = []
     security_groups = []
   },
@@ -305,7 +305,7 @@ security_group_ingress_west = [
     from_port       = 443
     to_port         = 443
     protocol        = "tcp"
-    prefix_list     = ["firemon_data_collectors"]
+    prefix_list     = ["FireMon Data Collectors"]
     cidr_blocks     = []
     security_groups = []
   },
@@ -314,7 +314,7 @@ security_group_ingress_west = [
     from_port       = 22
     to_port         = 22
     protocol        = "tcp"
-    prefix_list     = ["firemon_data_collectors"]
+    prefix_list     = ["FireMon Data Collectors"]
     cidr_blocks     = []
     security_groups = []
   },
@@ -323,7 +323,7 @@ security_group_ingress_west = [
     from_port       = 22
     to_port         = 22
     protocol        = "tcp"
-    prefix_list     = ["secret_server"]
+    prefix_list     = ["Secret Server"]
     cidr_blocks     = []
     security_groups = []
   }
