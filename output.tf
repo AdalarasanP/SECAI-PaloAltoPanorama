@@ -30,3 +30,27 @@ output "east_estimated_sg_count_if_pl_full" {
 output "west_estimated_sg_count_if_pl_full" {
   value = local.west_estimated_sg_count_if_pl_full
 }
+
+output "east_chunk_names" {
+  value = [for c in local.ingress_east_chunks : c.name]
+}
+
+output "east_chunk_sizes" {
+  value = [for c in local.ingress_east_chunks : length(c.inbound_rules)]
+}
+
+output "east_sg_modules" {
+  value = keys(module.panorama_sg_east)
+}
+
+output "west_chunk_names" {
+  value = [for c in local.ingress_west_chunks : c.name]
+}
+
+output "west_chunk_sizes" {
+  value = [for c in local.ingress_west_chunks : length(c.inbound_rules)]
+}
+
+output "west_sg_modules" {
+  value = keys(module.panorama_sg_west)
+}

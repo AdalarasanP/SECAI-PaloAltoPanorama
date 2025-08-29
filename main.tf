@@ -6,8 +6,11 @@ module "panorama_sg_east" {
     aws = aws.east
   }
 
+  #Grouping by PL for 1 SG/chunk
+  for_each = { for c in local.ingress_east_chunks : c.name => c }
+
   vpc_id        = var.vpc_id_east
-  ingress_rules = local.ingress_east_chunked
+  ingress_rules = each.value.inbound_rules
 
 }
 
@@ -19,8 +22,10 @@ module "panorama_sg_west" {
     aws = aws.west
   }
 
+  for_each = { for c in local.ingress_west_chunks : c.name => c }
+
   vpc_id        = var.vpc_id_west
-  ingress_rules = local.ingress_west_chunked
+  ingress_rules = each.value.inbound_rules
 }
 
 ###############################################################################
@@ -45,7 +50,7 @@ module "panorama_east" {
       source_dest_check = false
       associate_eip     = false
       private_ips       = [var.ip_address_east]
-      security_groups   = flatten([module.panorama_sg_east.security_group_ids])
+      security_groups   = local.panorama_sg_ids_east
     }
   ]
   environment  = var.environment
@@ -82,7 +87,7 @@ module "panorama_west" {
       source_dest_check = false
       associate_eip     = false
       private_ips       = [var.ip_address_west]
-      security_groups   = flatten([module.panorama_sg_west.security_group_ids])
+      security_groups   = local.panorama_sg_ids_west
     }
   ]
   environment  = var.environment
