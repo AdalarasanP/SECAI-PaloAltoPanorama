@@ -10,7 +10,7 @@ module "panorama_sg_east" {
   for_each = { for c in local.ingress_east_chunks : c.name => c }
 
   vpc_id        = var.vpc_id_east
-  ingress_rules = each.value.inbound_rules
+  ingress_rules = [each.value]
 
 }
 
@@ -25,7 +25,7 @@ module "panorama_sg_west" {
   for_each = { for c in local.ingress_west_chunks : c.name => c }
 
   vpc_id        = var.vpc_id_west
-  ingress_rules = each.value.inbound_rules
+  ingress_rules = [each.value]
 }
 
 ###############################################################################
