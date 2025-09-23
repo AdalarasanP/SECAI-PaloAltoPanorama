@@ -88,6 +88,12 @@ variable "root_volume_size" {
   default     = 600
 }
 
+variable "create_managed_sg" {
+  description = "Whether Panorama module should create and manage its own SGs (if true) or use external SG IDs provided"
+  type        = bool
+  default     = false
+}
+
 variable "expand_prefix_lists_to_cidrs" {
   description = "if True then expands pl to individual CIDR rules which may create multiple SGs"
   type        = bool

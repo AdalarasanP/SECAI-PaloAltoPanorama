@@ -30,18 +30,19 @@ module "panorama_sg_west" {
 ###############################################################################
 module "panorama_east" {
   source  = "app.terraform.io/marriott/terraform-aws-gn-nsee-appliances/aws//modules/terraform-aws-gn-panorama"
-  version = "1.0.9"
+  version = "1.0.10"
 
   providers = {
     aws = aws.east
   }
 
-  name                    = var.panorama_name_east
-  instance_type           = var.instance_type
-  ami_id                  = var.ami_id_east
-  vpc_id                  = var.vpc_id_east
-  key_name                = var.key_pair_east
-  root_volume_size        = var.root_volume_size
+  name              = var.panorama_name_east
+  instance_type     = var.instance_type
+  ami_id            = var.ami_id_east
+  vpc_id            = var.vpc_id_east
+  key_name          = var.key_pair_east
+  root_volume_size  = var.root_volume_size
+  create_managed_sg = var.create_managed_sg
 
   enis = [
     {
@@ -67,18 +68,19 @@ module "panorama_east" {
 
 module "panorama_west" {
   source  = "app.terraform.io/marriott/terraform-aws-gn-nsee-appliances/aws//modules/terraform-aws-gn-panorama"
-  version = "1.0.9"
+  version = "1.0.10"
 
   providers = {
     aws = aws.west
   }
 
-  name                    = var.panorama_name_west
-  instance_type           = var.instance_type
-  ami_id                  = var.ami_id_west
-  vpc_id                  = var.vpc_id_west
-  key_name                = var.key_pair_west
-  root_volume_size        = var.root_volume_size
+  name              = var.panorama_name_west
+  instance_type     = var.instance_type
+  ami_id            = var.ami_id_west
+  vpc_id            = var.vpc_id_west
+  key_name          = var.key_pair_west
+  root_volume_size  = var.root_volume_size
+  create_managed_sg = var.create_managed_sg
 
   enis = [
     {

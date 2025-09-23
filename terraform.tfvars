@@ -27,6 +27,7 @@ location_east = "aws-east-1"
 location_west = "aws-west-2"
 
 expand_prefix_lists_to_cidrs = true
+create_managed_sg            = false
 
 environment  = "dev"
 nonGamiEc2   = "allow"
@@ -198,7 +199,7 @@ security_group_ingress_west = [
     security_groups = []
   },
   {
-    description     = "Allow all traffic between Panorama VM at East and West region for HA" 
+    description     = "Allow all traffic between Panorama VM at East and West region for HA"
     from_port       = 0
     to_port         = 0
     protocol        = "-1"
