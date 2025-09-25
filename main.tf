@@ -5,7 +5,6 @@ module "panorama_sg_east" {
   providers = {
     aws = aws.east
   }
-
   #Grouping by PL for 1 SG/chunk
   for_each = { for c in local.ingress_east_chunks : c.name => c }
 
