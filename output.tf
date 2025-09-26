@@ -54,3 +54,11 @@ output "west_chunk_sizes" {
 output "west_sg_modules" {
   value = keys(module.panorama_sg_west)
 }
+
+output "east_attached_sg_ids" {
+  value = local.panorama_sg_ids_east
+}
+
+output "west_attached_sg_ids" {
+  value = local.panorama_sg_ids_west
+}
