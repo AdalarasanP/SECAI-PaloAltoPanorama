@@ -8,18 +8,18 @@ locals {
 
   panorama_sg_ids_east = compact(flatten([
     for m in values(module.panorama_sg_east) : (
-      try(m.security_group_ids, null) != null ? m.security_group_ids :
-      try(m.security_group_id,  null) != null ? [m.security_group_id] :
-      try(m.ids,                null) != null ? m.ids :
+      can(m.security_group_ids) ? values(m.security_group_ids) :
+      can(m.security_group_id)  ? [m.security_group_id] :
+      can(m.ids)                ? m.ids :
       []
     )
   ]))
-  
+
   panorama_sg_ids_west = compact(flatten([
     for m in values(module.panorama_sg_west) : (
-      try(m.security_group_ids, null) != null ? m.security_group_ids :
-      try(m.security_group_id,  null) != null ? [m.security_group_id] :
-      try(m.ids,                null) != null ? m.ids :
+      can(m.security_group_ids) ? values(m.security_group_ids) :
+      can(m.security_group_id)  ? [m.security_group_id] :
+      can(m.ids)                ? m.ids :
       []
     )
   ]))
