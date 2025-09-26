@@ -6,5 +6,4 @@ terraform {
       version = ">= 5.70.0"
     }
   }
-
 }
