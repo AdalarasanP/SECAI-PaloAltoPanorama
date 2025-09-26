@@ -53,6 +53,9 @@ module "panorama_east" {
       security_groups   = local.panorama_sg_ids_east
     }
   ]
+
+  depends_on = [module.panorama_sg_east]
+
   environment  = var.environment
   dud          = var.dud
   department   = var.department
@@ -91,6 +94,9 @@ module "panorama_west" {
       security_groups   = local.panorama_sg_ids_west
     }
   ]
+
+  depends_on = [module.panorama_sg_west]
+
   environment  = var.environment
   dud          = var.dud
   department   = var.department

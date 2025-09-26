@@ -6,8 +6,23 @@ locals {
   #   Limit SG under AWS 60 (rule limit)
   max_rules_per_sg = 58
 
-  panorama_sg_ids_east = flatten([for m in values(module.panorama_sg_east) : m.security_group_ids])
-  panorama_sg_ids_west = flatten([for m in values(module.panorama_sg_west) : m.security_group_ids])
+  panorama_sg_ids_east = compact(flatten([
+    for m in values(module.panorama_sg_east) : (
+      try(m.security_group_ids, null) != null ? m.security_group_ids :
+      try(m.security_group_id,  null) != null ? [m.security_group_id] :
+      try(m.ids,                null) != null ? m.ids :
+      []
+    )
+  ]))
+  
+  panorama_sg_ids_west = compact(flatten([
+    for m in values(module.panorama_sg_west) : (
+      try(m.security_group_ids, null) != null ? m.security_group_ids :
+      try(m.security_group_id,  null) != null ? [m.security_group_id] :
+      try(m.ids,                null) != null ? m.ids :
+      []
+    )
+  ]))
 
   # Prefix_list name per region --> list of CIDR from datatf entries
   pl_cidrs_east = {
