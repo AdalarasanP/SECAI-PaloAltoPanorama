@@ -1,6 +1,6 @@
 module "panorama_sg_east" {
   source  = "app.terraform.io/marriott/terraform-aws-gn-base-modules/aws//modules/terraform-aws-security-group"
-  version = "1.0.24"
+  version = "1.0.26"
 
   providers = {
     aws = aws.east
@@ -16,7 +16,7 @@ module "panorama_sg_east" {
 
 module "panorama_sg_west" {
   source  = "app.terraform.io/marriott/terraform-aws-gn-base-modules/aws//modules/terraform-aws-security-group"
-  version = "1.0.24"
+  version = "1.0.26"
 
   providers = {
     aws = aws.west
@@ -30,7 +30,7 @@ module "panorama_sg_west" {
 ###############################################################################
 module "panorama_east" {
   source  = "app.terraform.io/marriott/terraform-aws-gn-nsee-appliances/aws//modules/terraform-aws-gn-panorama"
-  version = "1.0.10"
+  version = "1.0.11"
 
   providers = {
     aws = aws.east
@@ -71,7 +71,7 @@ module "panorama_east" {
 
 module "panorama_west" {
   source  = "app.terraform.io/marriott/terraform-aws-gn-nsee-appliances/aws//modules/terraform-aws-gn-panorama"
-  version = "1.0.10"
+  version = "1.0.11"
 
   providers = {
     aws = aws.west
