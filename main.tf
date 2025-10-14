@@ -27,6 +27,7 @@ module "panorama_sg_west" {
   vpc_id        = var.vpc_id_west
   ingress_rules = [each.value]
 }
+
 ###############################################################################
 module "panorama_east" {
   source  = "app.terraform.io/marriott/terraform-aws-gn-nsee-appliances/aws//modules/terraform-aws-gn-panorama"
