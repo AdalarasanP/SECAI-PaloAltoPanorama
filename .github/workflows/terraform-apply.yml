@@ -42,7 +42,7 @@ jobs:
           cat tfsec_output.txt | sed 's/\x1b\[[0-9;]*m//g' > tfsec_output_clean.txt
 
       - name: Upload tfsec results as artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: tfsec-results
           path: tfsec_output_clean.txt
