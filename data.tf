@@ -1,81 +1,81 @@
 data "aws_ec2_managed_prefix_list" "powerbi_east" {
   provider = aws.east
-  name     = "POWERBI"
+  name     = "REPLACE_ME_PL_POWERBI"
 }
 
 data "aws_ec2_managed_prefix_list" "sai_monitoring_east" {
   provider = aws.east
-  name     = "SAI-Monitoring"
+  name     = "REPLACE_ME_PL_MONITORING"
 }
 
 data "aws_ec2_managed_prefix_list" "net_mri_east" {
   provider = aws.east
-  name     = "NetMRI"
+  name     = "REPLACE_ME_PL_NETMGMT"
 }
 
 data "aws_ec2_managed_prefix_list" "aws_ansible_servers_east" {
   provider = aws.east
-  name     = "AWS Ansible Servers"
+  name     = "REPLACE_ME_PL_AUTOMATION"
 }
 
 data "aws_ec2_managed_prefix_list" "service_now_mid_servers_east" {
   provider = aws.east
-  name     = "Service-Now MID Servers"
+  name     = "REPLACE_ME_PL_MID_SERVERS"
 }
 
 data "aws_ec2_managed_prefix_list" "network_admins_east" {
   provider = aws.east
-  name     = "Network admins"
+  name     = "REPLACE_ME_PL_ADMINS"
 }
 
 data "aws_ec2_managed_prefix_list" "firemon_data_collectors_east" {
   provider = aws.east
-  name     = "FireMon Data Collectors"
+  name     = "REPLACE_ME_PL_COLLECTORS"
 }
 
 data "aws_ec2_managed_prefix_list" "secret_server_east" {
   provider = aws.east
-  name     = "Secret Server"
+  name     = "REPLACE_ME_PL_SECRET_ACCESS"
 }
 
 # WEST Region
 
 data "aws_ec2_managed_prefix_list" "powerbi_west" {
   provider = aws.west
-  name     = "POWERBI"
+  name     = "REPLACE_ME_PL_POWERBI"
 }
 
 data "aws_ec2_managed_prefix_list" "sai_monitoring_west" {
   provider = aws.west
-  name     = "SAI-Monitoring"
+  name     = "REPLACE_ME_PL_MONITORING"
 }
 
 data "aws_ec2_managed_prefix_list" "net_mri_west" {
   provider = aws.west
-  name     = "NetMRI"
+  name     = "REPLACE_ME_PL_NETMGMT"
 }
 
 data "aws_ec2_managed_prefix_list" "aws_ansible_servers_west" {
   provider = aws.west
-  name     = "AWS Ansible Servers"
+  name     = "REPLACE_ME_PL_AUTOMATION"
 }
 
 data "aws_ec2_managed_prefix_list" "service_now_mid_servers_west" {
   provider = aws.west
-  name     = "Service-Now MID Servers"
+  name     = "REPLACE_ME_PL_MID_SERVERS"
 }
 
 data "aws_ec2_managed_prefix_list" "network_admins_west" {
   provider = aws.west
-  name     = "Network admins"
+  name     = "REPLACE_ME_PL_ADMINS"
 }
 
 data "aws_ec2_managed_prefix_list" "firemon_data_collectors_west" {
   provider = aws.west
-  name     = "FireMon Data Collectors"
+  name     = "REPLACE_ME_PL_COLLECTORS"
 }
 
 data "aws_ec2_managed_prefix_list" "secret_server_west" {
   provider = aws.west
-  name     = "Secret Server"
+  name     = "REPLACE_ME_PL_SECRET_ACCESS"
 }

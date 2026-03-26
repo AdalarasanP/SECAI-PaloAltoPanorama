@@ -1,6 +1,6 @@
 locals {
-  mi_lz_nre_tools_prod           = "767398107153"
-  aws_role_name                  = "mi-iaac"
+  target_account_id              = "REPLACE_ME_AWS_ACCOUNT_ID"
+  deploy_role_name               = "REPLACE_ME_IAM_ROLE_NAME"
   environment                    = "dev"
 
   #   Limit SG under AWS 60 (rule limit)
@@ -26,25 +26,25 @@ locals {
 
   # Prefix_list name per region --> list of CIDR from datatf entries
   pl_cidrs_east = {
-    "POWERBI"                 = [for e in data.aws_ec2_managed_prefix_list.powerbi_east.entries : e.cidr]
-    "SAI-Monitoring"          = [for e in data.aws_ec2_managed_prefix_list.sai_monitoring_east.entries : e.cidr]
-    "NetMRI"                  = [for e in data.aws_ec2_managed_prefix_list.net_mri_east.entries : e.cidr]
-    "AWS Ansible Servers"     = [for e in data.aws_ec2_managed_prefix_list.aws_ansible_servers_east.entries : e.cidr]
-    "Service-Now MID Servers" = [for e in data.aws_ec2_managed_prefix_list.service_now_mid_servers_east.entries : e.cidr]
-    "Network admins"          = [for e in data.aws_ec2_managed_prefix_list.network_admins_east.entries : e.cidr]
-    "FireMon Data Collectors" = [for e in data.aws_ec2_managed_prefix_list.firemon_data_collectors_east.entries : e.cidr]
-    "Secret Server"           = [for e in data.aws_ec2_managed_prefix_list.secret_server_east.entries : e.cidr]
+    "REPLACE_ME_PL_POWERBI"       = [for e in data.aws_ec2_managed_prefix_list.powerbi_east.entries : e.cidr]
+    "REPLACE_ME_PL_MONITORING"    = [for e in data.aws_ec2_managed_prefix_list.sai_monitoring_east.entries : e.cidr]
+    "REPLACE_ME_PL_NETMGMT"       = [for e in data.aws_ec2_managed_prefix_list.net_mri_east.entries : e.cidr]
+    "REPLACE_ME_PL_AUTOMATION"    = [for e in data.aws_ec2_managed_prefix_list.aws_ansible_servers_east.entries : e.cidr]
+    "REPLACE_ME_PL_MID_SERVERS"   = [for e in data.aws_ec2_managed_prefix_list.service_now_mid_servers_east.entries : e.cidr]
+    "REPLACE_ME_PL_ADMINS"        = [for e in data.aws_ec2_managed_prefix_list.network_admins_east.entries : e.cidr]
+    "REPLACE_ME_PL_COLLECTORS"    = [for e in data.aws_ec2_managed_prefix_list.firemon_data_collectors_east.entries : e.cidr]
+    "REPLACE_ME_PL_SECRET_ACCESS" = [for e in data.aws_ec2_managed_prefix_list.secret_server_east.entries : e.cidr]
   }
 
   pl_cidrs_west = {
-    "POWERBI"                 = [for e in data.aws_ec2_managed_prefix_list.powerbi_west.entries : e.cidr]
-    "SAI-Monitoring"          = [for e in data.aws_ec2_managed_prefix_list.sai_monitoring_west.entries : e.cidr]
-    "NetMRI"                  = [for e in data.aws_ec2_managed_prefix_list.net_mri_west.entries : e.cidr]
-    "AWS Ansible Servers"     = [for e in data.aws_ec2_managed_prefix_list.aws_ansible_servers_west.entries : e.cidr]
-    "Service-Now MID Servers" = [for e in data.aws_ec2_managed_prefix_list.service_now_mid_servers_west.entries : e.cidr]
-    "Network admins"          = [for e in data.aws_ec2_managed_prefix_list.network_admins_west.entries : e.cidr]
-    "FireMon Data Collectors" = [for e in data.aws_ec2_managed_prefix_list.firemon_data_collectors_west.entries : e.cidr]
-    "Secret Server"           = [for e in data.aws_ec2_managed_prefix_list.secret_server_west.entries : e.cidr]
+    "REPLACE_ME_PL_POWERBI"       = [for e in data.aws_ec2_managed_prefix_list.powerbi_west.entries : e.cidr]
+    "REPLACE_ME_PL_MONITORING"    = [for e in data.aws_ec2_managed_prefix_list.sai_monitoring_west.entries : e.cidr]
+    "REPLACE_ME_PL_NETMGMT"       = [for e in data.aws_ec2_managed_prefix_list.net_mri_west.entries : e.cidr]
+    "REPLACE_ME_PL_AUTOMATION"    = [for e in data.aws_ec2_managed_prefix_list.aws_ansible_servers_west.entries : e.cidr]
+    "REPLACE_ME_PL_MID_SERVERS"   = [for e in data.aws_ec2_managed_prefix_list.service_now_mid_servers_west.entries : e.cidr]
+    "REPLACE_ME_PL_ADMINS"        = [for e in data.aws_ec2_managed_prefix_list.network_admins_west.entries : e.cidr]
+    "REPLACE_ME_PL_COLLECTORS"    = [for e in data.aws_ec2_managed_prefix_list.firemon_data_collectors_west.entries : e.cidr]
+    "REPLACE_ME_PL_SECRET_ACCESS" = [for e in data.aws_ec2_managed_prefix_list.secret_server_west.entries : e.cidr]
   }
 
   # Expansion based in individual CIDR based rules
@@ -258,25 +258,25 @@ locals {
 
   # PL MAX Capacity
   pl_max_east = {
-    "POWERBI"                 = data.aws_ec2_managed_prefix_list.powerbi_east.max_entries
-    "sai_monitoring"          = data.aws_ec2_managed_prefix_list.sai_monitoring_east.max_entries
-    "NetMRI"                  = data.aws_ec2_managed_prefix_list.net_mri_east.max_entries
-    "AWS Ansible Servers"     = data.aws_ec2_managed_prefix_list.aws_ansible_servers_east.max_entries
-    "Service-Now MID Servers" = data.aws_ec2_managed_prefix_list.service_now_mid_servers_east.max_entries
-    "Network admins"          = data.aws_ec2_managed_prefix_list.network_admins_east.max_entries
-    "FireMon Data Collectors" = data.aws_ec2_managed_prefix_list.firemon_data_collectors_east.max_entries
-    "Secret Server"           = data.aws_ec2_managed_prefix_list.secret_server_east.max_entries
+    "REPLACE_ME_PL_POWERBI"       = data.aws_ec2_managed_prefix_list.powerbi_east.max_entries
+    "REPLACE_ME_PL_MONITORING"    = data.aws_ec2_managed_prefix_list.sai_monitoring_east.max_entries
+    "REPLACE_ME_PL_NETMGMT"       = data.aws_ec2_managed_prefix_list.net_mri_east.max_entries
+    "REPLACE_ME_PL_AUTOMATION"    = data.aws_ec2_managed_prefix_list.aws_ansible_servers_east.max_entries
+    "REPLACE_ME_PL_MID_SERVERS"   = data.aws_ec2_managed_prefix_list.service_now_mid_servers_east.max_entries
+    "REPLACE_ME_PL_ADMINS"        = data.aws_ec2_managed_prefix_list.network_admins_east.max_entries
+    "REPLACE_ME_PL_COLLECTORS"    = data.aws_ec2_managed_prefix_list.firemon_data_collectors_east.max_entries
+    "REPLACE_ME_PL_SECRET_ACCESS" = data.aws_ec2_managed_prefix_list.secret_server_east.max_entries
   }
 
   pl_max_west = {
-    "POWERBI"                 = data.aws_ec2_managed_prefix_list.powerbi_west.max_entries
-    "sai_monitoring"          = data.aws_ec2_managed_prefix_list.sai_monitoring_west.max_entries
-    "NetMRI"                  = data.aws_ec2_managed_prefix_list.net_mri_west.max_entries
-    "AWS Ansible Servers"     = data.aws_ec2_managed_prefix_list.aws_ansible_servers_west.max_entries
-    "Service-Now MID Servers" = data.aws_ec2_managed_prefix_list.service_now_mid_servers_west.max_entries
-    "Network admins"          = data.aws_ec2_managed_prefix_list.network_admins_west.max_entries
-    "FireMon Data Collectors" = data.aws_ec2_managed_prefix_list.firemon_data_collectors_west.max_entries
-    "Secret Server"           = data.aws_ec2_managed_prefix_list.secret_server_west.max_entries
+    "REPLACE_ME_PL_POWERBI"       = data.aws_ec2_managed_prefix_list.powerbi_west.max_entries
+    "REPLACE_ME_PL_MONITORING"    = data.aws_ec2_managed_prefix_list.sai_monitoring_west.max_entries
+    "REPLACE_ME_PL_NETMGMT"       = data.aws_ec2_managed_prefix_list.net_mri_west.max_entries
+    "REPLACE_ME_PL_AUTOMATION"    = data.aws_ec2_managed_prefix_list.aws_ansible_servers_west.max_entries
+    "REPLACE_ME_PL_MID_SERVERS"   = data.aws_ec2_managed_prefix_list.service_now_mid_servers_west.max_entries
+    "REPLACE_ME_PL_ADMINS"        = data.aws_ec2_managed_prefix_list.network_admins_west.max_entries
+    "REPLACE_ME_PL_COLLECTORS"    = data.aws_ec2_managed_prefix_list.firemon_data_collectors_west.max_entries
+    "REPLACE_ME_PL_SECRET_ACCESS" = data.aws_ec2_managed_prefix_list.secret_server_west.max_entries
   }
 
   east_estimated_rule_count_if_pl_full = sum([

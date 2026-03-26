@@ -1,179 +1,80 @@
-aws_region_east = "us-east-1"
-aws_region_west = "us-west-2"
+aws_region_east = "REPLACE_ME_AWS_REGION_EAST"
+aws_region_west = "REPLACE_ME_AWS_REGION_WEST"
 
-vpc_id_east = "vpc-0c285b873c05ac396"
-vpc_id_west = "vpc-0da179be62149e7a1"
+vpc_id_east = "REPLACE_ME_VPC_ID_EAST"
+vpc_id_west = "REPLACE_ME_VPC_ID_WEST"
 
-subnet_id_east = "subnet-00f745b51dc824811"
-subnet_id_west = "subnet-02711f15142da93cd"
+subnet_id_east = "REPLACE_ME_SUBNET_ID_EAST"
+subnet_id_west = "REPLACE_ME_SUBNET_ID_WEST"
 
-ami_id_east = "ami-0d016c7e722bdf4a5"
-ami_id_west = "ami-0345189841d65bae9"
+ami_id_east = "REPLACE_ME_AMI_ID_EAST"
+ami_id_west = "REPLACE_ME_AMI_ID_WEST"
 
-instance_type = "m5.16xlarge"
+instance_type = "REPLACE_ME_INSTANCE_TYPE"
 
-key_pair_east = "dev-panorama-east"
-key_pair_west = "dev-panorama-west"
+key_pair_east = "REPLACE_ME_KEY_PAIR_EAST"
+key_pair_west = "REPLACE_ME_KEY_PAIR_WEST"
 
-panorama_name_east = "AWSUE1-VM-DEVPAN01"
-panorama_name_west = "AWSUW2-VM-DEVPAN02"
+panorama_name_east = "REPLACE_ME_PANORAMA_NAME_EAST"
+panorama_name_west = "REPLACE_ME_PANORAMA_NAME_WEST"
 
-ip_address_east = "10.215.190.33"
-ip_address_west = "10.216.160.34"
+ip_address_east = "REPLACE_ME_PRIVATE_IP_EAST"
+ip_address_west = "REPLACE_ME_PRIVATE_IP_WEST"
 
 root_volume_size = 224
 
-location_east = "aws-east-1"
-location_west = "aws-west-2"
+location_east = "REPLACE_ME_LOCATION_EAST"
+location_west = "REPLACE_ME_LOCATION_WEST"
 
 expand_prefix_lists_to_cidrs = true
 create_managed_sg            = false
 
 environment  = "dev"
 nonGamiEc2   = "allow"
-createdby    = "vgaiy407"
-dud          = "52529967360"
-department   = "NetDevOps-SRE"
+createdby    = "REPLACE_ME_CREATED_BY"
+dud          = "12345678901"
+department   = "REPLACE_ME_DEPARTMENT"
 accenture_ru = "n"
-owner        = "Matthew Barczak"
-domain       = "Network"
-project      = "SS-NSEE"
+owner        = "REPLACE_ME_OWNER"
+domain       = "REPLACE_ME_DOMAIN"
+project      = "SECAI-PaloAltoPanorama"
 cloudservice = "no_tier0_ec2"
 
 security_group_ingress_east = [
   {
-    description     = "Allow MINDSECURE (GRAFFANA) servers to access Panorama"
+    description     = "Allow admin web access"
     from_port       = 443
     to_port         = 443
     protocol        = "tcp"
-    prefix_list     = ["POWERBI"]
+    prefix_list     = ["REPLACE_ME_PL_ADMINS"]
     cidr_blocks     = []
     security_groups = []
   },
   {
-    description     = "Allow all traffic between Panorama VM at East and West region for HA"
+    description     = "Allow SSH admin access"
+    from_port       = 22
+    to_port         = 22
+    protocol        = "tcp"
+    prefix_list     = ["REPLACE_ME_PL_ADMINS"]
+    cidr_blocks     = []
+    security_groups = []
+  },
+  {
+    description     = "Allow monitoring"
+    from_port       = 161
+    to_port         = 161
+    protocol        = "udp"
+    prefix_list     = ["REPLACE_ME_PL_MONITORING"]
+    cidr_blocks     = []
+    security_groups = []
+  },
+  {
+    description     = "Allow Panorama peer traffic"
     from_port       = 0
     to_port         = 0
     protocol        = "-1"
-    cidr_blocks     = ["10.216.160.32/32"]
+    cidr_blocks     = ["REPLACE_ME_PEER_IP_WEST_CIDR"]
     prefix_list     = []
-    security_groups = []
-  },
-  {
-    description     = "Allow SAI to monitor Panorama"
-    from_port       = 8
-    to_port         = 0
-    protocol        = "icmp"
-    prefix_list     = ["SAI-Monitoring"]
-    cidr_blocks     = []
-    security_groups = []
-  },
-  {
-    description     = "Allow SAI to monitor Panorama"
-    from_port       = 161
-    to_port         = 161
-    protocol        = "tcp"
-    prefix_list     = ["SAI-Monitoring"]
-    cidr_blocks     = []
-    security_groups = []
-  },
-  {
-    description     = "Allow SAI to monitor Panorama"
-    from_port       = 161
-    to_port         = 161
-    protocol        = "udp"
-    prefix_list     = ["SAI-Monitoring"]
-    cidr_blocks     = []
-    security_groups = []
-  },
-  {
-    description     = "Allow Strata Logging Services"
-    from_port       = 444
-    to_port         = 444
-    protocol        = "tcp"
-    cidr_blocks     = ["0.0.0.0/0"]
-    prefix_list     = []
-    security_groups = []
-  },
-  {
-    description     = "Allow NetMRI to access Panorama"
-    from_port       = 161
-    to_port         = 161
-    protocol        = "udp"
-    prefix_list     = ["NetMRI"]
-    cidr_blocks     = []
-    security_groups = []
-  },
-  {
-    description     = "Allow Ansible to access Panorama"
-    from_port       = 443
-    to_port         = 443
-    protocol        = "tcp"
-    prefix_list     = ["AWS Ansible Servers"]
-    cidr_blocks     = []
-    security_groups = []
-  },
-  {
-    description     = "Allow Service-Now Mid Servers"
-    from_port       = 22
-    to_port         = 22
-    protocol        = "tcp"
-    prefix_list     = ["Service-Now MID Servers"]
-    cidr_blocks     = []
-    security_groups = []
-  },
-  {
-    description     = "Allow Service-Now Mid Servers"
-    from_port       = 161
-    to_port         = 161
-    protocol        = "udp"
-    prefix_list     = ["Service-Now MID Servers"]
-    cidr_blocks     = []
-    security_groups = []
-  },
-  {
-    description     = "Allow Panorama Admins to access Panorama"
-    from_port       = 22
-    to_port         = 22
-    protocol        = "tcp"
-    prefix_list     = ["Network admins"]
-    cidr_blocks     = []
-    security_groups = []
-  },
-  {
-    description     = "Allow Panorama Admins to access Panorama"
-    from_port       = 443
-    to_port         = 443
-    protocol        = "tcp"
-    prefix_list     = ["Network admins"]
-    cidr_blocks     = []
-    security_groups = []
-  },
-  {
-    description     = "Allow FireMon Data Collectors to access Panorama"
-    from_port       = 443
-    to_port         = 443
-    protocol        = "tcp"
-    prefix_list     = ["FireMon Data Collectors"]
-    cidr_blocks     = []
-    security_groups = []
-  },
-  {
-    description     = "Allow FireMon Data Collectors to access Panorama"
-    from_port       = 22
-    to_port         = 22
-    protocol        = "tcp"
-    prefix_list     = ["FireMon Data Collectors"]
-    cidr_blocks     = []
-    security_groups = []
-  },
-  {
-    description     = "Allow Secret Server to rotate breakglass"
-    from_port       = 22
-    to_port         = 22
-    protocol        = "tcp"
-    prefix_list     = ["Secret Server"]
-    cidr_blocks     = []
     security_groups = []
   }
 ]
@@ -190,138 +91,39 @@ security_group_egress_east = [
 
 security_group_ingress_west = [
   {
-    description     = "Allow MINDSECURE (GRAFFANA) servers to access Panorama"
+    description     = "Allow admin web access"
     from_port       = 443
     to_port         = 443
     protocol        = "tcp"
-    prefix_list     = ["POWERBI"]
+    prefix_list     = ["REPLACE_ME_PL_ADMINS"]
     cidr_blocks     = []
     security_groups = []
   },
   {
-    description     = "Allow all traffic between Panorama VM at East and West region for HA"
+    description     = "Allow SSH admin access"
+    from_port       = 22
+    to_port         = 22
+    protocol        = "tcp"
+    prefix_list     = ["REPLACE_ME_PL_ADMINS"]
+    cidr_blocks     = []
+    security_groups = []
+  },
+  {
+    description     = "Allow monitoring"
+    from_port       = 161
+    to_port         = 161
+    protocol        = "udp"
+    prefix_list     = ["REPLACE_ME_PL_MONITORING"]
+    cidr_blocks     = []
+    security_groups = []
+  },
+  {
+    description     = "Allow Panorama peer traffic"
     from_port       = 0
     to_port         = 0
     protocol        = "-1"
-    cidr_blocks     = ["10.215.190.31/32"]
+    cidr_blocks     = ["REPLACE_ME_PEER_IP_EAST_CIDR"]
     prefix_list     = []
-    security_groups = []
-  },
-  {
-    description     = "Allow SAI to monitor Panorama"
-    from_port       = 8
-    to_port         = 0
-    protocol        = "icmp"
-    prefix_list     = ["SAI-Monitoring"]
-    cidr_blocks     = []
-    security_groups = []
-  },
-  {
-    description     = "Allow SAI to monitor Panorama"
-    from_port       = 161
-    to_port         = 161
-    protocol        = "tcp"
-    prefix_list     = ["SAI-Monitoring"]
-    cidr_blocks     = []
-    security_groups = []
-  },
-  {
-    description     = "Allow SAI to monitor Panorama"
-    from_port       = 161
-    to_port         = 161
-    protocol        = "udp"
-    prefix_list     = ["SAI-Monitoring"]
-    cidr_blocks     = []
-    security_groups = []
-  },
-  {
-    description     = "Allow Strata Logging Services"
-    from_port       = 444
-    to_port         = 444
-    protocol        = "tcp"
-    cidr_blocks     = ["0.0.0.0/0"]
-    prefix_list     = []
-    security_groups = []
-  },
-  {
-    description     = "Allow NetMRI to access Panorama"
-    from_port       = 161
-    to_port         = 161
-    protocol        = "udp"
-    prefix_list     = ["NetMRI"]
-    cidr_blocks     = []
-    security_groups = []
-  },
-  {
-    description     = "Allow Ansible to access Panorama"
-    from_port       = 443
-    to_port         = 443
-    protocol        = "tcp"
-    prefix_list     = ["AWS Ansible Servers"]
-    cidr_blocks     = []
-    security_groups = []
-  },
-  {
-    description     = "Allow Service-Now Mid Servers"
-    from_port       = 22
-    to_port         = 22
-    protocol        = "tcp"
-    prefix_list     = ["Service-Now MID Servers"]
-    cidr_blocks     = []
-    security_groups = []
-  },
-  {
-    description     = "Allow Service-Now Mid Servers"
-    from_port       = 161
-    to_port         = 161
-    protocol        = "udp"
-    prefix_list     = ["Service-Now MID Servers"]
-    cidr_blocks     = []
-    security_groups = []
-  },
-  {
-    description     = "Allow Panorama Admins to access Panorama"
-    from_port       = 22
-    to_port         = 22
-    protocol        = "tcp"
-    prefix_list     = ["Network admins"]
-    cidr_blocks     = []
-    security_groups = []
-  },
-  {
-    description     = "Allow Panorama Admins to access Panorama"
-    from_port       = 443
-    to_port         = 443
-    protocol        = "tcp"
-    prefix_list     = ["Network admins"]
-    cidr_blocks     = []
-    security_groups = []
-  },
-  {
-    description     = "Allow FireMon Data Collectors to access Panorama"
-    from_port       = 443
-    to_port         = 443
-    protocol        = "tcp"
-    prefix_list     = ["FireMon Data Collectors"]
-    cidr_blocks     = []
-    security_groups = []
-  },
-  {
-    description     = "Allow FireMon Data Collectors to access Panorama"
-    from_port       = 22
-    to_port         = 22
-    protocol        = "tcp"
-    prefix_list     = ["FireMon Data Collectors"]
-    cidr_blocks     = []
-    security_groups = []
-  },
-  {
-    description     = "Allow Secret Server to rotate breakglass"
-    from_port       = 22
-    to_port         = 22
-    protocol        = "tcp"
-    prefix_list     = ["Secret Server"]
-    cidr_blocks     = []
     security_groups = []
   }
 ]
