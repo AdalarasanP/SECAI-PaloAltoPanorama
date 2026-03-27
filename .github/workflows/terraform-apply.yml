@@ -1,0 +1,126 @@
+name: Terraform Cloud Apply Run
+
+on:
+    
+  pull_request:
+    branches:
+     ## RECOMMENDED: Change for your target branch, or include branches you wish to trigger this workflow file.
+      - main
+
+    types: [closed]
+  workflow_dispatch:
+
+env:
+  TF_CLOUD_ORGANIZATION: "SecAI-Deployment"
+  TF_API_TOKEN: "${{ secrets.TERRAFORM_CLOUD_TOKEN }}"
+  TF_WORKSPACE: "SECAI-PaloAlto-Panorama"
+  CONFIG_DIRECTORY: ''
+
+jobs:
+  tfsec-scan:
+    name: Run tfsec scan
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.merged == true && startsWith(github.head_ref, 'feature/')
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Install tfsec
+        run: |
+          curl -sSL https://github.com/aquasecurity/tfsec/releases/latest/download/tfsec-linux-amd64 -o /usr/local/bin/tfsec
+          chmod +x /usr/local/bin/tfsec
+
+      - name: Run tfsec
+        id: tfsec
+        run: |
+          tfsec . > tfsec_output.txt || true
+
+      - name: Strip ANSI escape codes from tfsec output
+        run: |
+          cat tfsec_output.txt | sed 's/\x1b\[[0-9;]*m//g' > tfsec_output_clean.txt
+
+      - name: Upload tfsec results as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tfsec-results
+          path: tfsec_output_clean.txt
+
+      - name: Create tfsec output summary
+        id: create-summary
+        run: |
+          echo "## tfsec Scan Results" > tfsec_summary.md
+          cat tfsec_output_clean.txt >> tfsec_summary.md
+
+      - name: Publish tfsec results as a PR comment
+        uses: actions/github-script@v6
+        with:
+          script: |
+            const fs = require('fs');
+            const results = fs.readFileSync('tfsec_output_clean.txt', 'utf8');
+            const issueNumber = context.payload.pull_request.number;
+            const comment = `## tfsec Scan Results\n\n\`\`\`\n${results}\n\`\`\``;
+            github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issueNumber,
+              body: comment,
+            });
+
+      - name: Fail if tfsec found issues
+        run: |
+          if grep -q "Result:" tfsec_output_clean.txt; then
+            echo "tfsec found issues. Failing the job."
+            exit 1
+          else
+            echo "No issues found by tfsec."
+          fi
+
+  terraform-cloud-apply:
+    if: github.event.pull_request.merged == true && (
+          startsWith(github.head_ref, 'feature/')
+        )
+        
+    runs-on: ubuntu-latest
+    needs: [tfsec-scan] 
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - uses: hashicorp/tfc-workflows-github/actions/upload-configuration@v1.3.2
+        id: upload
+        with:
+          workspace: ${{ env.TF_WORKSPACE }}
+          directory: ${{ env.CONFIG_DIRECTORY }}
+
+      - uses: hashicorp/tfc-workflows-github/actions/create-run@v1.3.2
+        id: create-run
+        with:
+          workspace: ${{ env.TF_WORKSPACE }}
+          configuration_version: ${{ steps.upload.outputs.configuration_version_id }}
+          
+          
+      - uses: hashicorp/tfc-workflows-github/actions/plan-output@v1.3.2
+        # assign id attribute to reference in subsequent steps
+        id: plan-output
+        with:
+          plan: ${{ steps.create-run.outputs.plan_id }}
+
+      - name: Reference Plan Output
+        run: |
+          echo "Plan status: ${{ steps.plan-output.outputs.plan_status }}"
+          echo "Resources to Add: ${{ steps.plan-output.outputs.add }}"
+          echo "Resources to Change: ${{ steps.plan-output.outputs.change }}"
+          echo "Resources to Destroy: ${{ steps.plan-output.outputs.destroy }}"
+          echo "create plan:   ${{ fromJSON(steps.create-run.outputs.payload).data.attributes.actions.IsConfirmable }}"
+      
+      - name: Apply
+        uses: hashicorp/tfc-workflows-github/actions/apply-run@v1.3.2
+        if: fromJSON(steps.create-run.outputs.payload).data.attributes.actions.IsConfirmable
+        id: apply
+        # continue-on-error: true
+        # if: github.ref == 'refs/heads/master'
+        with:
+          run: ${{ steps.create-run.outputs.run_id }}
+          comment: "Apply Run from GitHub Actions CI ${{ github.sha }}"
+
